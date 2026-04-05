@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Mev Mushroom Maze: a static mempool dungeon where routes hide traps, mint rushes, and liquidation cascades." />
+    <title>MEV Mushroom Maze</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div class="badge">Static mempool dungeon</div>
+        <h1>MEV Mushroom Maze</h1>
+        <p class="lede">
+          Choose a route through the swamp of pending transactions. Some paths are safe, some are bait, and some
+          collapse into a liquidation cascade.
+        </p>
+        <div class="stats" aria-label="maze stats">
+          <div><span>Threat</span><strong id="threat">Low</strong></div>
+          <div><span>Pending</span><strong id="pending">42</strong></div>
+          <div><span>Route</span><strong id="route">None</strong></div>
+        </div>
+      </section>
+
+      <section class="maze" aria-label="route selection">
+        <button class="node safe" data-route="Backrun Bog">
+          <span class="icon">⟡</span>
+          <strong>Backrun Bog</strong>
+          <small>Wide spreads, thin gas, moderate slippage.</small>
+        </button>
+        <button class="node trap" data-route="Mint Rush Hollow">
+          <span class="icon">✦</span>
+          <strong>Mint Rush Hollow</strong>
+          <small>Priority fee spikes, bundle wars, and false scarcity.</small>
+        </button>
+        <button class="node collapse" data-route="Liquidation Gorge">
+          <span class="icon">☍</span>
+          <strong>Liquidation Gorge</strong>
+          <small>One wick away from a cascading unwind.</small>
+        </button>
+      </section>
+
+      <section class="panel">
+        <h2>Oracle Readout</h2>
+        <p id="oracle">No route selected. The mempool is quiet for now.</p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
